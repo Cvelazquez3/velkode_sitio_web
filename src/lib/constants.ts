@@ -147,7 +147,6 @@ export const NAV_LINKS = [
 export const SOCIAL = {
   facebook: "https://www.facebook.com/share/1DefZCsrf8/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/velkode?mdxt=b2E5MmJua2R5Z203",
-  linkedin: "https://linkedin.com/company/velkode",
 } as const;
 
 /**

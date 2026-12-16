@@ -9,7 +9,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#010508] border-t border-[#25333D]/60 text-[#7892A9] py-16 px-4">
+    <footer
+      id="contact"
+      className="relative bg-[#010508] border-t border-[#25333D]/60 text-[#7892A9] py-16 px-4 scroll-mt-24 sm:scroll-mt-28"
+    >
       <div className="max-w-5xl mx-auto flex flex-col gap-12">
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start justify-between">
@@ -61,14 +64,6 @@ export default function Footer() {
                   className="px-3.5 py-1.5 rounded-full bg-[#182028] hover:bg-[#25333D] border border-[#25333D] hover:border-[#4B7784] text-xs text-[#CBD5E1] hover:text-white transition-all"
                 >
                   Instagram
-                </a>
-                <a
-                  href={SOCIAL.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-[#182028] hover:bg-[#25333D] border border-[#25333D] hover:border-[#4B7784] text-xs text-[#CBD5E1] hover:text-white transition-all"
-                >
-                  LinkedIn
                 </a>
               </div>
             </div>

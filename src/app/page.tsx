@@ -7,7 +7,6 @@ import VisionCodeSplit from "@/components/sections/VisionCodeSplit";
 import ParallaxGallery from "@/components/sections/ParallaxGallery";
 import ProcessSection from "@/components/sections/ProcessSection";
 import FAQSection from "@/components/sections/FAQSection";
-import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/layout/Footer";
 
 export default function HomePage() {
@@ -39,7 +38,6 @@ export default function HomePage() {
             <ParallaxGallery />
             <ProcessSection />
             <FAQSection />
-            <ContactSection />
           </main>
           <Footer />
         </div>
