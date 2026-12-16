@@ -7,18 +7,15 @@ import { SERVICES } from "@/lib/constants";
 
 const SERVICE_MEDIA: Record<string, { image: string; speed: number }> = {
   web: {
-    image:
-      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+    image: "/services/servicio-desarrollo-web.jpg",
     speed: -40,
   },
   software: {
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    image: "/services/servicio-software-medida.jpg",
     speed: -20,
   },
   architecture: {
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    image: "/services/servicio-consultoria.jpg",
     speed: -60,
   },
 };
