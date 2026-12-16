@@ -4,7 +4,6 @@ import HeroSection from "@/components/sections/HeroSection";
 import PillarsCarouselSection from "@/components/sections/PillarsCarouselSection";
 import LogoAssemblySection from "@/components/sections/LogoAssemblySection";
 import VisionCodeSplit from "@/components/sections/VisionCodeSplit";
-import BentoServices from "@/components/sections/BentoServices";
 import ParallaxGallery from "@/components/sections/ParallaxGallery";
 import ProcessSection from "@/components/sections/ProcessSection";
 import FAQSection from "@/components/sections/FAQSection";
@@ -37,7 +36,6 @@ export default function HomePage() {
             <PillarsCarouselSection />
             <LogoAssemblySection />
             <VisionCodeSplit />
-            <BentoServices />
             <ParallaxGallery />
             <ProcessSection />
             <FAQSection />

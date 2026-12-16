@@ -9,32 +9,47 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    try {
+      gsap.registerPlugin(ScrollTrigger);
 
-    // Initialize Lenis smooth scroll
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Apple-like kinetic damping
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    });
+      // On mobile/touch devices, use iOS/Android native hardware momentum scrolling
+      const isTouch =
+        typeof window !== "undefined" &&
+        (window.matchMedia("(pointer: coarse)").matches ||
+          "ontouchstart" in window ||
+          navigator.maxTouchPoints > 0 ||
+          window.innerWidth < 1024);
 
-    lenisRef.current = lenis;
+      if (isTouch) {
+        return;
+      }
 
-    // Synchronize Lenis scroll with GSAP ScrollTrigger
-    lenis.on("scroll", ScrollTrigger.update);
+      // Initialize Lenis smooth scroll exclusively for desktop mouse wheel
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 1,
+      });
 
-    const updateTicker = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+      lenisRef.current = lenis;
 
-    gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0);
+      lenis.on("scroll", ScrollTrigger.update);
 
-    return () => {
-      gsap.ticker.remove(updateTicker);
-      lenis.destroy();
-    };
+      const updateTicker = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+
+      gsap.ticker.add(updateTicker);
+      gsap.ticker.lagSmoothing(0);
+
+      return () => {
+        gsap.ticker.remove(updateTicker);
+        lenis.destroy();
+      };
+    } catch (err) {
+      console.warn("Smooth scroll skipped:", err);
+    }
   }, []);
 
   return <>{children}</>;

@@ -20,21 +20,22 @@ export default function LogoAssemblySection() {
   const brandWordmarkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    try {
+      gsap.registerPlugin(ScrollTrigger);
 
-    if (!containerRef.current) return;
+      if (!containerRef.current) return;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "+=130%",
-          pin: true,
-          scrub: 1.1,
-          anticipatePin: 1,
-        },
-      });
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "+=130%",
+            pin: true,
+            scrub: 1.1,
+            anticipatePin: 1,
+          },
+        });
 
       // ── 01. Lateral Horizon & Background Aura Activation ──
       tl.fromTo(
@@ -172,6 +173,9 @@ export default function LogoAssemblySection() {
     }, containerRef);
 
     return () => ctx.revert();
+    } catch (err) {
+      console.warn("LogoAssembly animation skipped:", err);
+    }
   }, []);
 
   return (
